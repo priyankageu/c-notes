@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMC103 - Programming and Problem Solving</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #2563eb;
+      --light-blue: #eff6ff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #dbe3ef;
+      --code: #0f172a;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: #f8fafc;
+      line-height: 1.65;
+    }
+    .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px 18px;
+    }
+    nav h2 { margin: 0 0 6px; font-size: 20px; }
+    nav .course-code { color: #bfdbfe; font-size: 13px; margin-bottom: 20px; }
+    nav a {
+      display: block;
+      color: #dbeafe;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 7px;
+      margin: 3px 0;
+      font-size: 14px;
+    }
+    nav a:hover { background: #1d4ed8; color: white; }
+    nav .nav-unit { font-weight: 700; margin-top: 8px; }
+    main { width: min(1100px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 70px; }
+    header {
+      background: linear-gradient(135deg, var(--navy), #1d4ed8);
+      color: white;
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 32px; }
+    header p { margin: 4px 0; color: #dbeafe; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .summary-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .summary-card strong { display: block; color: var(--blue); font-size: 20px; }
+    .summary-card span { color: var(--muted); font-size: 13px; }
+    section.unit {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin: 24px 0;
+      scroll-margin-top: 18px;
+    }
+    section h2 { color: var(--navy); border-bottom: 2px solid #bfdbfe; padding-bottom: 10px; margin-top: 0; }
+    section h3 { color: #1d4ed8; margin-top: 26px; }
+    section h4 { color: #334155; margin-bottom: 6px; }
+    .hours { float: right; background: var(--light-blue); color: #1d4ed8; border-radius: 20px; padding: 4px 10px; font-size: 13px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--light-blue); color: var(--navy); }
+    pre {
+      background: var(--code);
+      color: #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    code { font-family: Consolas, "Courier New", monospace; }
+    .key-point, .warning, .example {
+      border-left: 4px solid var(--blue);
+      background: var(--light-blue);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+    .warning { border-color: #f59e0b; background: #fffbeb; }
+    .example { border-color: #10b981; background: #ecfdf5; }
+    .exam-answer {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin: 18px 0;
+      padding: 18px;
+      background: #fbfdff;
+    }
+    .exam-answer h3 { margin-top: 0; }
+    .exam-answer h4 { margin-top: 16px; }
+    .mark-tag {
+      float: right;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .topic { margin: 12px 0; }
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--blue);
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 42px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37,99,235,.35);
+    }
+    @media (max-width: 850px) {
+      .layout { display: block; }
+      nav { position: relative; height: auto; }
+      main { width: calc(100% - 24px); }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      header h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="layout">
+    <nav aria-label="Study notes navigation">
+      <h2>TMC103</h2>
+      <div class="course-code">Programming and Problem Solving</div>
+      <a href="#overview">Course Overview</a>
+      <a href="#outcomes">Course Outcomes</a>
+      <a class="nav-unit" href="#unit1">Unit 1 - Computational Thinking</a>
+      <a href="#unit1-ct">Computational Thinking</a>
+      <a href="#unit1-data">Information, Data and Encoding</a>
+      <a href="#unit1-problem">Problem Solving</a>
+      <a href="#unit1-paradigms">Languages and Paradigms</a>
+      <a class="nav-unit" href="#unit2">Unit 2 - C Basics</a>
+      <a href="#unit2-c">Introduction to C</a>
+      <a href="#unit2-vars">Variables and Constants</a>
+      <a href="#unit2-ops">Operators and Expressions</a>
+      <a href="#unit2-io">Input/Output Functions</a>
+      <a class="nav-unit" href="#unit3">Unit 3 - Control and Functions</a>
+      <a href="#unit3-control">Conditional and Control Statements</a>
+      <a href="#unit3-functions">Functions</a>
+      <a class="nav-unit" href="#unit4">Unit 4 - Pointers, Arrays, Strings</a>
+      <a href="#unit4-pointers">Pointers</a>
+      <a href="#unit4-arrays">Arrays</a>
+      <a href="#unit4-strings">Strings</a>
+      <a class="nav-unit" href="#unit5">Unit 5 - Structures, Unions, Files</a>
+      <a href="#unit5-structures">Structures</a>
+      <a href="#unit5-unions">Unions</a>
+      <a href="#unit5-files">File Handling</a>
+      <a class="nav-unit" href="#exam">10-Mark Exam Answers</a>
+      <a class="nav-unit" href="#references">Text and Reference Books</a>
+    </nav>
+
+    <main>
+      <header>
+        <h1>Programming and Problem Solving</h1>
+        <p><strong>Course Code:</strong> TMC103 &nbsp;|&nbsp; <strong>Semester:</strong> I &nbsp;|&nbsp; <strong>Credits:</strong> 3</p>
+        <p><strong>Department:</strong> Department of Computer Applications &nbsp;|&nbsp; <strong>Category:</strong> DSC</p>
+        <p><strong>Prerequisite:</strong> Fundamental knowledge of Computers, software and programming</p>
+      </header>
+
+      <section id="overview">
+        <div class="summary-grid">
+          <div class="summary-card"><strong>45</strong><span>Contact hours</span></div>
+          <div class="summary-card"><strong>5</strong><span>Units</span></div>
+          <div class="summary-card"><strong>6</strong><span>Course outcomes</span></div>
+          <div class="summary-card"><strong>C</strong><span>Programming language</span></div>
+        </div>
+        <h2>Course Overview</h2>
+        <p>This course develops a structured way of thinking before writing code. It moves from computational thinking and problem solving to C language fundamentals, control statements, functions, pointers, arrays, strings, structures, unions, and file handling.</p>
+        <table>
+          <thead><tr><th>Unit</th><th>Primary Content</th><th>Hours</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Computational Thinking, Problem Solving, and Programming Concepts</td><td>8</td></tr>
+            <tr><td>2</td><td>Introduction to C, Variables and Constants, Operators and Expressions, I/O</td><td>10</td></tr>
+            <tr><td>3</td><td>Conditional and Control Statements, Functions</td><td>8</td></tr>
+            <tr><td>4</td><td>Pointers, Arrays, and Strings</td><td>9</td></tr>
+            <tr><td>5</td><td>Structures and Unions, File Handling</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="outcomes" class="unit">
+        <h2>Course Outcomes</h2>
+        <ol>
+          <li><strong>CO1:</strong> Describe the fundamental concepts of computational thinking and problem-solving strategies.</li>
+          <li><strong>CO2:</strong> Demonstrate the use of arrays, strings, structures, and unions in the C programming language.</li>
+          <li><strong>CO3:</strong> Demonstrate the use of re-useable code using functions in C.</li>
+          <li><strong>CO4:</strong> Describe and implement file handling mechanism in C programs.</li>
+          <li><strong>CO5:</strong> Evaluate the concepts of pointers, arrays, and strings in C programming.</li>
+          <li><strong>CO6:</strong> Implement computational solutions using C programming constructs, including advanced concepts like recursive functions.</li>
+        </ol>
+      </section>
+
+      <section id="unit1" class="unit">
+        <span class="hours">8 contact hours</span>
+        <h2>Unit 1: Computational Thinking, Problem Solving, and Programming Concepts</h2>
+
+        <h3 id="unit1-ct">1. Computational Thinking</h3>
+        <h4>What is computational thinking?</h4>
+        <p>Computational thinking is the process of understanding a problem and expressing its solution in a form that a computer can execute. It combines decomposition, pattern recognition, abstraction, and algorithmic reasoning.</p>
+        <ul>
+          <li><strong>Decomposition:</strong> break a large problem into smaller manageable parts.</li>
+          <li><strong>Pattern recognition:</strong> identify repeated behavior or similarities.</li>
+          <li><strong>Abstraction:</strong> focus on essential details and hide unnecessary complexity.</li>
+          <li><strong>Algorithmic thinking:</strong> create an ordered, finite set of steps.</li>
+        </ul>
+        <h4>Computational thinking approaches</h4>
+        <ul>
+          <li><strong>Top-down approach:</strong> start with the whole problem and divide it into sub-problems.</li>
+          <li><strong>Bottom-up approach:</strong> build small reusable components and combine them.</li>
+          <li><strong>Divide and conquer:</strong> divide, solve, and combine solution parts.</li>
+          <li><strong>Pattern-based approach:</strong> reuse known methods for repeated structures.</li>
+        </ul>
+        <div class="example"><strong>Example:</strong> For an attendance report, decompose the task into input collection, validation, total calculation, result classification, sorting, and output.</div>
+
+        <h3 id="unit1-data">2. Information and Data</h3>
+        <h4>Converting information to data</h4>
+        <p><strong>Data</strong> is raw facts or symbols. <strong>Information</strong> is processed or organized data that has meaning. Converting information to data means identifying relevant observations and representing them in a form suitable for computation.</p>
+        <p>For example, student marks in a subject can be stored as numeric data; names can be stored as character sequences; pass/fail can be represented by a Boolean condition.</p>
+
+        <h4>Data types and encoding</h4>
+        <p>A <strong>data type</strong> defines the kind of value, valid operations, and storage representation.</p>
+        <table>
+          <thead><tr><th>Category</th><th>Examples</th><th>Encoding/Representation</th></tr></thead>
+          <tbody>
+            <tr><td>Integer</td><td>10, -25, 0</td><td>Binary signed or unsigned representation</td></tr>
+            <tr><td>Real</td><td>3.14, -0.5</td><td>Floating-point format</td></tr>
+            <tr><td>Character</td><td>'A', '7', '#'</td><td>Character code such as ASCII</td></tr>
+            <tr><td>Boolean</td><td>true, false</td><td>Boolean value or 1/0 in C-style conditions</td></tr>
+            <tr><td>Text</td><td>"Hello"</td><td>Sequence of character codes, terminated by NUL in C</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Encoding</strong> converts symbols or values into a digital representation. ASCII assigns numeric codes to characters. Unicode supports a much larger set of international characters. In C, text is commonly represented using character arrays.</p>
+
+        <h3 id="unit1-problem">3. Problem-Solving and Programming Concepts</h3>
+        <h4>Problem-solving techniques</h4>
+        <ol>
+          <li>Understand and identify the problem.</li>
+          <li>Identify inputs, processes, and expected outputs.</li>
+          <li>Break the problem into smaller parts.</li>
+          <li>Develop a logic or algorithm.</li>
+          <li>Represent it using pseudocode or a flowchart.</li>
+          <li>Implement, test, and debug the solution.</li>
+          <li>Evaluate efficiency and correctness.</li>
+        </ol>
+
+        <h4>Algorithms</h4>
+        <p>An <strong>algorithm</strong> is a finite, ordered sequence of well-defined steps that produces the required result.</p>
+        <div class="key-point"><strong>Characteristics:</strong> definite, finite, input, output, and effectiveness.</div>
+        <p><strong>Example: find the largest of two numbers</strong></p>
+        <ol>
+          <li>Read A and B.</li>
+          <li>If A is greater than B, set result to A.</li>
+          <li>Otherwise, set result to B.</li>
+          <li>Print result.</li>
+          <li>Stop.</li>
+        </ol>
+
+        <h4>Flowcharts</h4>
+        <p>A flowchart is a diagrammatic representation of an algorithm using standard symbols.</p>
+        <table>
+          <thead><tr><th>Symbol</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Oval</td><td>Start/Stop</td></tr>
+            <tr><td>Parallelogram</td><td>Input/Output</td></tr>
+            <tr><td>Rectangle</td><td>Process or assignment</td></tr>
+            <tr><td>Diamond</td><td>Decision or condition</td></tr>
+            <tr><td>Arrow</td><td>Flow direction</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Pseudocode</h4>
+        <p>Pseudocode is an informal, language-independent description of algorithm steps.</p>
+        <pre><code>START
+READ N
+SET factorial = 1
+FOR i = 1 to N
+    factorial = factorial * i
+END FOR
+PRINT factorial
+STOP</code></pre>
+
+        <h3 id="unit1-paradigms">4. Classification and Characteristics of Programming Languages</h3>
+        <ul>
+          <li><strong>Classification by level:</strong> low-level (machine/assembly) and high-level languages.</li>
+          <li><strong>Classification by execution:</strong> compiled, interpreted, or hybrid languages.</li>
+          <li><strong>Programming characteristics:</strong> simplicity, readability, maintainability, portability, efficiency, reliability, and rich data support.</li>
+          <li><strong>Translation:</strong> a compiler translates source code before execution; an interpreter translates and executes in a line-by-line or unit-by-unit manner.</li>
+        </ul>
+
+        <h4>Programming paradigms</h4>
+        <h5>Procedure-oriented programming</h5>
+        <p>The program is organized as functions or procedures that operate on data. Execution follows a sequence of calls and control statements. C is mainly procedure-oriented.</p>
+        <h5>Object-oriented programming languages</h5>
+        <p>Programs are organized around objects that combine data and methods. Major concepts include encapsulation, inheritance, polymorphism, and abstraction. Examples include C++, Java, C#, and Python.</p>
+        <div class="key-point">A paradigm is a style of organizing and expressing solutions. It is not the same as a language feature or an algorithm.</div>
+      </section>
+
+      <section id="unit2" class="unit">
+        <span class="hours">10 contact hours</span>
+        <h2>Unit 2: Introduction to C Programming, Variables and Constants, Operators and Expressions, I/O</h2>
+
+        <h3 id="unit2-c">1. Introduction to C Programming</h3>
+        <h4>Characteristics of C</h4>
+        <ul>
+          <li>Simple, general-purpose, and structured language.</li>
+          <li>Supports low-level memory operations and efficient system programming.</li>
+          <li>Small set of keywords and rich standard library.</li>
+          <li>Portable across platforms when standard C features are used.</li>
+          <li>Supports modular programming through functions.</li>
+        </ul>
+
+        <h4>Structure of a C program</h4>
+        <ol>
+          <li>Preprocessor directives, for example <code>#include &lt;stdio.h&gt;</code>.</li>
+          <li>Global declarations and macros.</li>
+          <li>User-defined functions.</li>
+          <li><code>main()</code> function, the program entry point.</li>
+          <li>Local declarations and executable statements.</li>
+        </ol>
+        <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Hello, C!\n");
+    return 0;
+}</code></pre>
+
+        <h4>The life cycle of a C program</h4>
+        <ol>
+          <li><strong>Write:</strong> create source code in a <code>.c</code> file.</li>
+          <li><strong>Preprocess:</strong> expand macros and process <code>#include</code> directives.</li>
+          <li><strong>Compile:</strong> translate source code into machine-readable object code and detect syntax/semantic issues.</li>
+          <li><strong>Link:</strong> combine object code with library code.</li>
+          <li><strong>Load:</strong> place the executable in memory.</li>
+          <li><strong>Execute:</strong> run the program; runtime errors may occur.</li>
+        </ol>
+
+        <h4>First C program and commands to run a C program</h4>
+        <p>On GCC-based systems, typical commands are:</p>
+        <pre><code>gcc program.c -o program
+./program</code></pre>
+        <p>On Windows using a GCC-style compiler:</p>
+        <pre><code>gcc program.c -o program.exe
+program.exe</code></pre>
+
+        <h4>Comments style in C</h4>
+        <ul>
+          <li><code>// single line comment</code> - continues until the end of the line.</li>
+          <li><code>/* multi-line comment */</code> - can span multiple lines.</li>
+        </ul>
+        <p>Comments improve understanding but are removed during preprocessing and do not affect execution.</p>
+
+        <h4>Programming errors</h4>
+        <table>
+          <thead><tr><th>Error Type</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Syntax error</td><td>Violation of C grammar</td><td>Missing semicolon or bracket</td></tr>
+            <tr><td>Semantic error</td><td>Program structure is valid but the intended meaning is incorrect or incompatible</td><td>Passing incompatible types to an operation</td></tr>
+            <tr><td>Logical error</td><td>Program runs but produces a wrong result</td><td>Using <code>&gt;=</code> instead of <code>&gt;</code></td></tr>
+            <tr><td>Runtime error</td><td>Failure while the program is executing</td><td>Division by zero or invalid memory access</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="unit2-vars">2. Variables and Constants</h3>
+        <h4>C character set</h4>
+        <p>C uses letters (A-Z, a-z), digits (0-9), whitespace, and special characters such as <code>+ - * / % = ; , ( ) { }</code>. C is generally case-sensitive.</p>
+
+        <h4>Identifiers and keywords</h4>
+        <ul>
+          <li><strong>Identifier:</strong> name used for variables, functions, arrays, and structures.</li>
+          <li>Identifier rules: start with a letter or underscore; contain letters, digits, or underscores; cannot be a C keyword; may be case-sensitive.</li>
+          <li><strong>Keywords:</strong> reserved words such as <code>int</code>, <code>for</code>, <code>while</code>, <code>return</code>, and <code>struct</code>. Keywords cannot be identifiers.</li>
+        </ul>
+
+        <h4>Variables and constants</h4>
+        <p>A <strong>variable</strong> is named storage whose value can change. A <strong>constant</strong> has a fixed value.</p>
+        <pre><code>int age = 20;          /* variable */
+const float PI = 3.14f; /* constant */
+#define LIMIT 100        /* macro constant */</code></pre>
+        <p><code>const</code> creates a read-only variable or object; <code>#define</code> performs text substitution before compilation.</p>
+
+        <h4>Escape sequences</h4>
+        <table>
+          <thead><tr><th>Sequence</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>\n</code></td><td>New line</td></tr>
+            <tr><td><code>\t</code></td><td>Horizontal tab</td></tr>
+            <tr><td><code>\b</code></td><td>Backspace</td></tr>
+            <tr><td><code>\\</code></td><td>Backslash</td></tr>
+            <tr><td><code>\'</code></td><td>Single quote</td></tr>
+            <tr><td><code>\"</code></td><td>Double quote</td></tr>
+            <tr><td><code>\0</code></td><td>Null character</td></tr>
+          </tbody>
+        </table>
+
+        <h4>C data types</h4>
+        <table>
+          <thead><tr><th>Type</th><th>Typical Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>char</code></td><td>Single character or small integer</td></tr>
+            <tr><td><code>int</code></td><td>Integer values</td></tr>
+            <tr><td><code>float</code></td><td>Single-precision real value</td></tr>
+            <tr><td><code>double</code></td><td>Double-precision real value</td></tr>
+            <tr><td><code>void</code></td><td>No value or no type</td></tr>
+          </tbody>
+        </table>
+        <p>Modifiers include <code>short</code>, <code>long</code>, <code>signed</code>, and <code>unsigned</code>. Exact sizes depend on the compiler and platform.</p>
+
+        <h3 id="unit2-ops">3. Data Types, Operators and Expressions in C</h3>
+        <h4>Operators</h4>
+        <table>
+          <thead><tr><th>Category</th><th>Operators</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Assignment</td><td><code>=, +=, -=, *=, /=, %=</code></td><td>Store or update a value</td></tr>
+            <tr><td>Arithmetic</td><td><code>+, -, *, /, %</code></td><td>Arithmetic operations; <code>%</code> gives remainder</td></tr>
+            <tr><td>Relational</td><td><code>&lt;, &lt;=, &gt;, &gt;=, ==, !=</code></td><td>Compare values and produce 0 or 1</td></tr>
+            <tr><td>Logical</td><td><code>&amp;&amp;, ||, !</code></td><td>Combine or invert conditions</td></tr>
+            <tr><td>Increment/Decrement</td><td><code>++, --</code></td><td>Add or subtract 1</td></tr>
+            <tr><td>Conditional</td><td><code>? :</code></td><td>Return one of two values based on a condition</td></tr>
+            <tr><td>Typecast</td><td><code>(type)</code></td><td>Explicitly convert a value to another type</td></tr>
+            <tr><td>Size of</td><td><code>sizeof</code></td><td>Return storage size in bytes</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Increment and decrement operators</h4>
+        <pre><code>int x = 5;
+int a = x++; /* a = 5, then x = 6 */
+int b = ++x; /* x = 7, then b = 7 */</code></pre>
+
+        <h4>Conditional and typecast operators</h4>
+        <pre><code>int max = (a &gt; b) ? a : b;
+float result = (float)10 / 4; /* 2.5 */</code></pre>
+        <p>Without the cast, <code>10 / 4</code> would perform integer division and produce 2.</p>
+
+        <h4>Associativity and precedence of operators</h4>
+        <p><strong>Precedence</strong> decides which operation is evaluated first. <strong>Associativity</strong> decides the evaluation direction when operators have equal precedence. Multiplication has higher precedence than addition. Arithmetic expressions follow left-to-right associativity where applicable.</p>
+        <pre><code>int r = 10 + 5 * 2; /* 20, not 30 */</code></pre>
+
+        <h4>Evaluation of expressions</h4>
+        <p>Expressions combine variables, constants, function calls, and operators. C follows implicit and explicit conversions. Integer promotion and conversion rules can affect the result.</p>
+        <div class="warning"><strong>Undefined or unspecified behavior:</strong> avoid modifying the same variable more than once in an expression, and do not rely on evaluation order for side effects.</div>
+
+        <h3 id="unit2-io">4. Input/Output (I/O) Functions</h3>
+        <h4>Types of I/O functions</h4>
+        <p><strong>Formatted I/O</strong> controls data conversion and formatting. <strong>Unformatted I/O</strong> performs character or string input/output with little or no formatting.</p>
+
+        <h4>Unformatted I/O functions</h4>
+        <table>
+          <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>getchar()</code></td><td>Reads one character from standard input</td></tr>
+            <tr><td><code>putchar()</code></td><td>Writes one character to standard output</td></tr>
+            <tr><td><code>gets()</code></td><td>Older function for reading a line; unsafe and removed from standard C</td></tr>
+            <tr><td><code>puts()</code></td><td>Writes a string and adds a newline</td></tr>
+            <tr><td><code>getch()</code></td><td>Consoles-specific character input without echo</td></tr>
+            <tr><td><code>putch()</code></td><td>Consoles-specific character output</td></tr>
+          </tbody>
+        </table>
+        <div class="warning">Do not use <code>gets()</code>. It cannot check destination size and can cause buffer overflow. Use <code>fgets()</code> or a bounded input method instead.</div>
+
+        <h4>Formatted I/O functions</h4>
+        <p><code>scanf()</code> reads formatted input, and <code>printf()</code> writes formatted output.</p>
+        <pre><code>int age;
+float salary;
+scanf("%d", &amp;age);
+scanf("%f", &amp;salary);
+printf("Age = %d, Salary = %.2f\n", age, salary);</code></pre>
+        <table>
+          <thead><tr><th>Format Specifier</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>%d</code>, <code>%i</code></td><td>Signed decimal integer</td></tr>
+            <tr><td><code>%u</code></td><td>Unsigned decimal integer</td></tr>
+            <tr><td><code>%f</code></td><td>Floating-point value</td></tr>
+            <tr><td><code>%c</code></td><td>Character</td></tr>
+            <tr><td><code>%s</code></td><td>String</td></tr>
+            <tr><td><code>%x</code></td><td>Unsigned hexadecimal</td></tr>
+            <tr><td><code>%p</code></td><td>Pointer address</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="unit3" class="unit">
+        <span class="hours">8 contact hours</span>
+        <h2>Unit 3: Conditional and Control Statements, Functions</h2>
+
+        <h3 id="unit3-control">1. Conditional and Control Statements</h3>
+        <h4>Conditional branching statements</h4>
+        <h5>If statement</h5>
+        <pre><code>if (marks &gt;= 40) {
+    printf("Pass");
+}</code></pre>
+        <h5>If-else statement</h5>
+        <pre><code>if (marks &gt;= 40)
+    printf("Pass");
+else
+    printf("Fail");</code></pre>
+        <h5>Nested if</h5>
+        <pre><code>if (marks &gt;= 40) {
+    if (marks &gt;= 75)
+        printf("Distinction");
+}</code></pre>
+        <h5>Switch statement</h5>
+        <pre><code>switch (choice) {
+    case 1: printf("Add"); break;
+    case 2: printf("Subtract"); break;
+    default: printf("Invalid choice");
+}</code></pre>
+        <p><code>break</code> prevents execution from continuing into the next case. <code>switch</code> normally uses integer or character-compatible expressions.</p>
+
+        <h4>Loops</h4>
+        <h5>For loop</h5>
+        <pre><code>for (int i = 1; i &lt;= 5; i++)
+    printf("%d ", i);</code></pre>
+        <p>A <code>for</code> loop has initialization, condition, and update parts.</p>
+
+        <h5>While loop</h5>
+        <pre><code>int i = 1;
+while (i &lt;= 5) {
+    printf("%d ", i);
+    i++;
+}</code></pre>
+        <p>The condition is checked before every iteration.</p>
+
+        <h5>Do-while loop</h5>
+        <pre><code>int i = 1;
+do {
+    printf("%d ", i);
+    i++;
+} while (i &lt;= 5);</code></pre>
+        <p>The body executes at least once because the condition is checked after the first iteration.</p>
+
+        <h4>Jump statements</h4>
+        <table>
+          <thead><tr><th>Statement</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>break</code></td><td>Exits the nearest loop or switch</td></tr>
+            <tr><td><code>continue</code></td><td>Skips remaining statements in the current loop iteration</td></tr>
+            <tr><td><code>goto</code></td><td>Transfers control to a labeled statement</td></tr>
+            <tr><td><code>return</code></td><td>Returns control from a function and optionally returns a value</td></tr>
+          </tbody>
+        </table>
+        <div class="warning">Avoid <code>goto</code> unless it makes a well-defined cleanup or exceptional control flow simpler. Prefer structured loop and function control.</div>
+
+        <h3 id="unit3-functions">2. Functions</h3>
+        <h4>Library functions</h4>
+        <p>Library functions are prewritten functions supplied with C. Examples include <code>printf()</code>, <code>scanf()</code>, <code>strlen()</code>, <code>sqrt()</code>, and <code>malloc()</code>.</p>
+
+        <h4>Function declaration and definition</h4>
+        <p>A <strong>declaration</strong> (prototype) tells the compiler the function name, parameter types, and return type. A <strong>definition</strong> contains the implementation.</p>
+        <pre><code>int add(int a, int b); /* declaration/prototype */
+
+int add(int a, int b) { /* definition */
+    return a + b;
+}</code></pre>
+
+        <h4>Function prototype and call</h4>
+        <pre><code>int main(void) {
+    int sum = add(10, 20); /* function call */
+    printf("%d", sum);
+    return 0;
+}</code></pre>
+
+        <h4>Return statement</h4>
+        <p>The <code>return</code> statement exits a function and sends a value to the caller if the function's return type is not <code>void</code>.</p>
+
+        <h4>Functions with and without arguments</h4>
+        <table>
+          <thead><tr><th>Arguments</th><th>Return Value</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Yes</td><td>Yes</td><td><code>int add(int a, int b)</code></td></tr>
+            <tr><td>Yes</td><td>No</td><td><code>void printValue(int x)</code></td></tr>
+            <tr><td>No</td><td>Yes</td><td><code>int getNumber(void)</code></td></tr>
+            <tr><td>No</td><td>No</td><td><code>void welcome(void)</code></td></tr>
+          </tbody>
+        </table>
+
+        <h4>Function call by value and call by reference</h4>
+        <h5>Call by value</h5>
+        <p>Copies of argument values are passed, so changing a parameter in the function does not change the caller's variable.</p>
+        <pre><code>void change(int x) {
+    x = 100;
+}</code></pre>
+
+        <h5>Call by reference in C</h5>
+        <p>C implements reference-style behavior by passing a pointer to the caller's variable.</p>
+        <pre><code>void change(int *x) {
+    *x = 100;
+}
+
+int n = 5;
+change(&amp;n); /* n becomes 100 */</code></pre>
+
+        <h4>Advantages of functions</h4>
+        <ul>
+          <li>Reduces duplication and improves reusability.</li>
+          <li>Breaks a program into independent modules.</li>
+          <li>Improves readability and testing.</li>
+          <li>Allows separate debugging and maintenance.</li>
+          <li>Supports abstraction and encapsulation of logic.</li>
+        </ul>
+
+        <h4>Function call stack and activation records</h4>
+        <p>When a function is called, C creates an <strong>activation record</strong> (stack frame) containing parameters, local variables, return address, and temporary storage. The frame is pushed onto the call stack and removed after return.</p>
+        <div class="key-point">Recursion uses multiple activation records, one for each active call. Excessive recursion can overflow the stack.</div>
+
+        <h4>Recursive functions</h4>
+        <p>A recursive function calls itself. It must have a base case and a recursive step that moves toward the base case.</p>
+        <pre><code>int factorial(int n) {
+    if (n == 0)       /* base case */
+        return 1;
+    return n * factorial(n - 1); /* recursive step */
+}</code></pre>
+
+        <h4>Recursive vs iterations</h4>
+        <table>
+          <thead><tr><th>Recursive Solution</th><th>Iterative Solution</th></tr></thead>
+          <tbody>
+            <tr><td>Uses function calls and stack frames</td><td>Uses loop control and usually fixed local state</td></tr>
+            <tr><td>Natural for self-similar problems</td><td>Often more memory-efficient</td></tr>
+            <tr><td>May cause stack overflow if too deep</td><td>Usually avoids call-stack growth</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Examples of recursive functions</h4>
+        <p><strong>Fibonacci:</strong></p>
+        <pre><code>int fib(int n) {
+    if (n == 0 || n == 1)
+        return n;
+    return fib(n - 1) + fib(n - 2);
+}</code></pre>
+        <p><strong>Greatest common divisor:</strong></p>
+        <pre><code>int gcd(int a, int b) {
+    if (b == 0)
+        return a;
+    return gcd(b, a % b);
+}</code></pre>
+
+        <h4>Static and dynamic linking</h4>
+        <ul>
+          <li><strong>Static linking:</strong> library code is copied into the executable during linking. The executable is generally independent of that library file at runtime.</li>
+          <li><strong>Dynamic linking:</strong> library references are resolved at load or runtime. Shared library code can be reused by multiple programs and updated separately.</li>
+        </ul>
+      </section>
+
+      <section id="unit4" class="unit">
+        <span class="hours">9 contact hours</span>
+        <h2>Unit 4: Pointers, Arrays, and Strings</h2>
+
+        <h3 id="unit4-pointers">1. Pointers</h3>
+        <h4>Pointers and their characteristics</h4>
+        <p>A pointer is a variable that stores the memory address of another variable. Pointers enable indirect access, dynamic memory, arrays, functions with reference-like behavior, and efficient data structures.</p>
+        <pre><code>int x = 10;
+int *p = &amp;x;</code></pre>
+        <p><code>&amp;x</code> is the address of <code>x</code>; <code>p</code> stores that address.</p>
+
+        <h4>Pointer declaration and assignment</h4>
+        <pre><code>int *pi;    /* pointer to int */
+char *pc;   /* pointer to char */
+double *pd; /* pointer to double */
+
+pi = &amp;x;</code></pre>
+
+        <h4>Dereferencing pointer variables</h4>
+        <pre><code>printf("%d", *p); /* reads the value at address p */
+*p = 25;          /* changes the value of x through p */</code></pre>
+
+        <h4>Pointer arithmetic</h4>
+        <p>Pointer arithmetic depends on the size of the pointed-to type.</p>
+        <pre><code>int a[3] = {10, 20, 30};
+int *p = a;
+printf("%d", *p);     /* 10 */
+printf("%d", *(p+1)); /* 20 */</code></pre>
+        <p>Valid pointer arithmetic includes adding/subtracting an integer or comparing pointers in the same array. Pointer arithmetic outside an allocated array or object is invalid.</p>
+
+        <h4>Pointers and functions</h4>
+        <p>Pointers allow functions to modify caller variables and work with arrays and large structures efficiently.</p>
+        <pre><code>void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}</code></pre>
+
+        <h4>Dynamic memory allocation</h4>
+        <table>
+          <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>malloc(size)</code></td><td>Allocate a block of uninitialized bytes</td></tr>
+            <tr><td><code>calloc(count, size)</code></td><td>Allocate and initialize all bytes to zero</td></tr>
+            <tr><td><code>realloc(ptr, size)</code></td><td>Resize an existing dynamically allocated block</td></tr>
+            <tr><td><code>free(ptr)</code></td><td>Release dynamically allocated memory</td></tr>
+          </tbody>
+        </table>
+        <pre><code>int *p = (int *)malloc(5 * sizeof(int));
+if (p == NULL) {
+    printf("Allocation failed");
+    return 1;
+}
+free(p);
+p = NULL;</code></pre>
+
+        <h4>Memory leak and segmentation fault</h4>
+        <ul>
+          <li><strong>Memory leak:</strong> dynamically allocated memory is no longer reachable or not released. It reduces available memory over time.</li>
+          <li><strong>Segmentation fault:</strong> invalid memory access, such as dereferencing <code>NULL</code>, an uninitialized pointer, or freed memory.</li>
+        </ul>
+        <div class="warning">Never use memory after calling <code>free()</code>. Set the pointer to <code>NULL</code> after freeing where practical and always check allocation results.</div>
+
+        <h4>Debugging and testing</h4>
+        <ul>
+          <li>Use a debugger to inspect variables, pointers, and call stacks.</li>
+          <li>Set breakpoints and step through code.</li>
+          <li>Test normal, boundary, and invalid inputs.</li>
+          <li>Use compiler warnings and memory-safety tools when available.</li>
+        </ul>
+
+        <h3 id="unit4-arrays">2. Arrays</h3>
+        <h4>Single-dimensional array</h4>
+        <p>An array is a fixed-size collection of elements of the same type stored in contiguous memory.</p>
+        <pre><code>int marks[5];
+marks[0] = 80;
+marks[1] = 75;</code></pre>
+        <p>Array indexing starts at 0 in C. The valid indexes for <code>marks[5]</code> are 0 through 4.</p>
+
+        <h4>Array declaration and initialization</h4>
+        <pre><code>int a[5];               /* uninitialized elements */
+int b[5] = {10,20,30};  /* remaining elements become zero */
+int c[] = {1,2,3,4};    /* size inferred as 4 */</code></pre>
+
+        <h4>Accessing elements</h4>
+        <pre><code>for (int i = 0; i &lt; 5; i++)
+    printf("%d ", marks[i]);</code></pre>
+
+        <h4>Array operations</h4>
+        <ul>
+          <li><strong>Insert:</strong> shift existing elements to make a position available.</li>
+          <li><strong>Delete:</strong> remove an element and shift later elements left.</li>
+          <li><strong>Search:</strong> linear search checks sequentially; binary search works on sorted arrays.</li>
+          <li><strong>Sort:</strong> arrange elements in ascending or descending order.</li>
+        </ul>
+        <pre><code>/* Linear search */
+int search(int a[], int n, int key) {
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] == key)
+            return i;
+    return -1;
+}</code></pre>
+
+        <h4>Two-dimensional arrays</h4>
+        <p>A two-dimensional array represents rows and columns and is stored row-wise in C.</p>
+        <pre><code>int matrix[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};</code></pre>
+
+        <h4>Declaration and initialization of a 2D array</h4>
+        <pre><code>int a[3][3];
+int b[2][2] = {{1,2},{3,4}};
+int c[][3] = {{1,2,3},{4,5,6}};</code></pre>
+
+        <h4>Operations on matrices</h4>
+        <ul>
+          <li><strong>Addition:</strong> add corresponding elements; matrices must have equal dimensions.</li>
+          <li><strong>Product:</strong> for A[m][n] and B[n][p], result C[m][p]. C[i][j] is the sum of A[i][k] * B[k][j].</li>
+          <li><strong>Transpose:</strong> convert row i, column j to row j, column i.</li>
+        </ul>
+        <pre><code>/* 2 x 2 matrix transpose */
+for (int i = 0; i &lt; 2; i++)
+    for (int j = 0; j &lt; 2; j++)
+        transpose[j][i] = matrix[i][j];</code></pre>
+
+        <h3 id="unit4-strings">3. Strings</h3>
+        <h4>Declaration and initialization of strings</h4>
+        <p>In C, a string is a character array ending with the null character <code>'\0'</code>.</p>
+        <pre><code>char name[6] = "Ravi";
+char word[] = "Hello"; /* size is 6 including '\0' */</code></pre>
+
+        <h4>Input and output of strings</h4>
+        <pre><code>char name[50];
+scanf("%49s", name); /* reads one word */
+printf("%s", name);</code></pre>
+        <p>For a line containing spaces, use <code>fgets(name, sizeof(name), stdin)</code>. Remove the trailing newline if needed.</p>
+
+        <h4>Formatting strings</h4>
+        <p>Width, precision, and flags can be used with <code>printf()</code>.</p>
+        <pre><code>printf("%-10s", "C");
+printf("%5.2f", 3.14159);</code></pre>
+
+        <h4>String handling functions</h4>
+        <table>
+          <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>strlen(s)</code></td><td>Length excluding the null character</td></tr>
+            <tr><td><code>strcpy(d, s)</code></td><td>Copy string</td></tr>
+            <tr><td><code>strncpy(d, s, n)</code></td><td>Copy at most n characters</td></tr>
+            <tr><td><code>strcat(d, s)</code></td><td>Append s to d</td></tr>
+            <tr><td><code>strcmp(a, b)</code></td><td>Lexicographically compare strings</td></tr>
+            <tr><td><code>strstr(h, n)</code></td><td>Find a substring in h</td></tr>
+          </tbody>
+        </table>
+        <div class="warning">Check destination size before copying or concatenating to prevent buffer overflow.</div>
+      </section>
+
+      <section id="unit5" class="unit">
+        <span class="hours">10 contact hours</span>
+        <h2>Unit 5: Structures and Unions, File Handling</h2>
+
+        <h3 id="unit5-structures">1. Structures</h3>
+        <h4>Need for structures</h4>
+        <p>A structure groups variables of different types under one name. It represents a logical entity such as a student, employee, book, or point.</p>
+
+        <h4>Declaring and defining a structure</h4>
+        <pre><code>struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};</code></pre>
+
+        <h4>Initialization of structure variables</h4>
+        <pre><code>struct Student s1 = {101, "Asha", 88.5};
+struct Student s2 = {.roll = 102, .marks = 91.0};</code></pre>
+
+        <h4>Accessing structure members</h4>
+        <pre><code>printf("%d", s1.roll);
+s1.marks = 90.0;</code></pre>
+        <p>Use dot (<code>.</code>) for a structure variable and arrow (<code>-&gt;</code>) for a pointer to a structure.</p>
+
+        <h4>Assignment of structure variables</h4>
+        <pre><code>struct Student s2 = s1; /* copies each member */</code></pre>
+
+        <h4>Size of a structure</h4>
+        <p><code>sizeof(struct Student)</code> is the size of the structure, including possible compiler-added padding. It is not necessarily the exact sum of member sizes. Alignment and padding can affect layout.</p>
+
+        <h4>Array of structures</h4>
+        <pre><code>struct Student students[100];
+printf("%s", students[0].name);</code></pre>
+
+        <h4>Structure with arrays</h4>
+        <p>A structure member can be an array, such as a fixed-size name or an array of scores.</p>
+        <pre><code>struct Employee {
+    int id;
+    char name[40];
+    float salary;
+};</code></pre>
+
+        <h4>Nested structure</h4>
+        <pre><code>struct Date {
+    int day, month, year;
+};
+
+struct Order {
+    int id;
+    struct Date orderDate;
+};</code></pre>
+
+        <h4>Structures and functions</h4>
+        <p>Structures can be passed by value or by pointer.</p>
+        <pre><code>void display(struct Student s);
+void update(struct Student *s);</code></pre>
+        <p>Passing a pointer avoids copying and allows the function to modify the original structure.</p>
+
+        <h4>Structures and pointers</h4>
+        <pre><code>struct Student s;
+struct Student *p = &amp;s;
+p-&gt;roll = 105;
+printf("%d", p-&gt;marks);</code></pre>
+
+        <h4>Self-referential structure</h4>
+        <p>A self-referential structure contains a pointer to another structure of the same type. It is used to build linked lists, trees, and graphs.</p>
+        <pre><code>struct Node {
+    int data;
+    struct Node *next;
+};</code></pre>
+
+        <h3 id="unit5-unions">2. Unions</h3>
+        <h4>Declaring and defining a union</h4>
+        <pre><code>union Number {
+    int i;
+    float f;
+    char c;
+};</code></pre>
+
+        <h4>Initialization and access of union variables</h4>
+        <pre><code>union Number n;
+n.i = 10;
+printf("%d", n.i);
+n.f = 3.5f;</code></pre>
+        <p>Only the most recently assigned or relevant member should be read. Reading another representation can give implementation-dependent or meaningless interpretation.</p>
+
+        <h4>Size of a union</h4>
+        <p><code>sizeof(union Number)</code> is at least the size of its largest member, with alignment and implementation rules possibly affecting the result.</p>
+
+        <h4>Nested unions</h4>
+        <p>A union can contain nested structures or unions, and structures can contain unions, as needed for variant data.</p>
+
+        <h4>Difference between structure and union</h4>
+        <table>
+          <thead><tr><th>Structure</th><th>Union</th></tr></thead>
+          <tbody>
+            <tr><td>Allocates storage for all members</td><td>Shares storage among members</td></tr>
+            <tr><td>All members can hold values logically at the same time</td><td>One member is meaningful at a time</td></tr>
+            <tr><td>Size is usually sum plus padding</td><td>Size equals at least the largest member</td></tr>
+            <tr><td>Use for records combining independent fields</td><td>Use for alternate representations or variant storage</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="unit5-files">3. File Handling</h3>
+        <h4>Types of files</h4>
+        <ul>
+          <li><strong>Text file:</strong> stores human-readable characters; newline/text translation may occur.</li>
+          <li><strong>Binary file:</strong> stores data in a system representation without text conversion.</li>
+        </ul>
+
+        <h4>File modes</h4>
+        <table>
+          <thead><tr><th>Mode</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>"r"</code></td><td>Open text file for reading; must exist</td></tr>
+            <tr><td><code>"w"</code></td><td>Open text file for writing; create or truncate</td></tr>
+            <tr><td><code>"a"</code></td><td>Open text file for append; create if absent</td></tr>
+            <tr><td><code>"r+"</code></td><td>Reading and writing; must exist</td></tr>
+            <tr><td><code>"w+"</code></td><td>Reading and writing; create or truncate</td></tr>
+            <tr><td><code>"a+"</code></td><td>Reading and appending</td></tr>
+            <tr><td><code>"rb", "wb", "ab"</code></td><td>Binary equivalents</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Opening, closing, and end of a file</h4>
+        <pre><code>FILE *fp = fopen("data.txt", "r");
+if (fp == NULL) {
+    printf("Cannot open file");
+    return 1;
+}
+/* file operations */
+fclose(fp);</code></pre>
+        <p><code>EOF</code> indicates that end of file or an input error state has been reached. Always use the appropriate function result and <code>feof()</code>/<code>ferror()</code> to distinguish conditions.</p>
+
+        <h4>Character I/O functions</h4>
+        <ul>
+          <li><code>fputc(ch, fp)</code>: writes one character.</li>
+          <li><code>fgetc(fp)</code>: reads one character and returns <code>EOF</code> on failure/end.</li>
+        </ul>
+
+        <h4>Integer I/O functions</h4>
+        <ul>
+          <li><code>putw(value, fp)</code>: writes an integer to a binary or text stream.</li>
+          <li><code>getw(fp)</code>: reads an integer.</li>
+        </ul>
+        <div class="warning"><code>putw()</code> and <code>getw()</code> are not portable and are not part of the C standard library. Prefer formatted I/O or block I/O for portable code.</div>
+
+        <h4>String I/O functions</h4>
+        <ul>
+          <li><code>fputs(str, fp)</code>: writes a string to a file.</li>
+          <li><code>fgets(str, n, fp)</code>: reads up to n-1 characters or until newline/end of input.</li>
+        </ul>
+
+        <h4>Formatted I/O functions</h4>
+        <ul>
+          <li><code>fprintf(fp, format, ...)</code>: writes formatted data to a file.</li>
+          <li><code>fscanf(fp, format, ...)</code>: reads formatted data from a file.</li>
+        </ul>
+        <pre><code>FILE *fp = fopen("marks.txt", "w");
+fprintf(fp, "%d %s %.2f\n", 101, "Asha", 88.5);
+fclose(fp);</code></pre>
+
+        <h4>Block read/write functions</h4>
+        <ul>
+          <li><code>fwrite(ptr, size, count, fp)</code>: writes count elements of the given size.</li>
+          <li><code>fread(ptr, size, count, fp)</code>: reads count elements into memory.</li>
+        </ul>
+        <pre><code>struct Student s;
+FILE *fp = fopen("students.dat", "wb");
+fwrite(&amp;s, sizeof(s), 1, fp);
+fclose(fp);</code></pre>
+        <div class="warning">Writing raw structures directly is not portable across architectures or compiler layouts because of padding and representation differences.</div>
+
+        <h4>Random access to a file</h4>
+        <table>
+          <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>fseek(fp, offset, origin)</code></td><td>Move the file position indicator</td></tr>
+            <tr><td><code>ftell(fp)</code></td><td>Return current position or error indicator</td></tr>
+            <tr><td><code>rewind(fp)</code></td><td>Move to the beginning and clear file error indicator</td></tr>
+          </tbody>
+        </table>
+        <p><code>fseek</code> origin constants are <code>SEEK_SET</code> (start), <code>SEEK_CUR</code> (current), and <code>SEEK_END</code> (end). In text files, portable seeking is mainly limited to values returned by <code>ftell()</code> or seeking to zero.</p>
+
+        <h4>Error handling in files</h4>
+        <ul>
+          <li>Check the pointer returned by <code>fopen()</code>.</li>
+          <li>Check return values of read/write operations.</li>
+          <li>Use <code>feof(fp)</code> for end-of-file status and <code>ferror(fp)</code> for file errors.</li>
+          <li>Use <code>clearerr(fp)</code> to clear EOF and error indicators when an appropriate recovery is possible.</li>
+          <li>Check <code>fclose()</code> for write-buffer failures.</li>
+        </ul>
+        <pre><code>if (ferror(fp))
+    printf("A file error occurred");</code></pre>
+      </section>
+
+      <section id="exam" class="unit">
+        <h2>10-Mark Exam Answer Guide</h2>
+        <p>Use this structure for long-answer questions: <strong>definition (2 marks) + explanation/steps (4 marks) + example/code (2 marks) + advantages/diagram/conclusion (2 marks)</strong>. Expand or reduce details according to the exact question.</p>
+
+        <h3>Unit 1: Computational Thinking and Problem Solving</h3>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>1. Explain computational thinking and its approaches.</h3>
+          <h4>Introduction</h4>
+          <p><strong>Computational thinking</strong> is a method of understanding a problem and designing a solution that can be expressed and executed by a computer. It combines decomposition, pattern recognition, abstraction, and algorithmic reasoning.</p>
+          <h4>Components</h4>
+          <ol>
+            <li><strong>Decomposition:</strong> Divide a large problem into smaller independent parts. In a student result system, separate input, validation, result calculation, grading, and output.</li>
+            <li><strong>Pattern recognition:</strong> Identify repeated tasks or common structures. Repeated student records can be processed using a loop or array.</li>
+            <li><strong>Abstraction:</strong> Ignore unnecessary details and retain required properties. A student may be represented by name, roll number, and marks.</li>
+            <li><strong>Algorithmic thinking:</strong> Create a finite, ordered sequence of steps that gives a definite result.</li>
+          </ol>
+          <h4>Approaches</h4>
+          <ul>
+            <li><strong>Top-down:</strong> Start from the complete problem and divide it into sub-problems.</li>
+            <li><strong>Bottom-up:</strong> Develop small modules first and combine them.</li>
+            <li><strong>Divide and conquer:</strong> Divide, solve, and combine solution parts, such as in binary search and merge sort.</li>
+            <li><strong>Pattern-based:</strong> Use a known method for a similar problem.</li>
+          </ul>
+          <h4>Example</h4>
+          <p>For attendance calculation, input roll number and attended classes, divide attended classes by total classes, multiply by 100, compare the percentage with the required percentage, and print eligible or not eligible.</p>
+          <h4>Conclusion</h4>
+          <p>Computational thinking is language-independent and forms the basis of algorithm design and efficient programming.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>2. Explain data types and encoding with suitable examples.</h3>
+          <h4>Information and data</h4>
+          <p><strong>Information</strong> is meaningful processed data, while <strong>data</strong> consists of raw facts. Converting information to data means selecting relevant values and assigning a suitable representation.</p>
+          <h4>Data types</h4>
+          <table>
+            <thead><tr><th>Type</th><th>Example</th><th>Representation</th></tr></thead>
+            <tbody>
+              <tr><td>Integer</td><td>Age = 20</td><td>Signed binary integer</td></tr>
+              <tr><td>Real</td><td>Salary = 35000.50</td><td>Floating-point format</td></tr>
+              <tr><td>Character</td><td>'A'</td><td>Numeric character code</td></tr>
+              <tr><td>Boolean-style</td><td>Pass/fail</td><td>1/0 or true/false condition</td></tr>
+              <tr><td>String</td><td>"Student"</td><td>Array of character codes plus '\0'</td></tr>
+            </tbody>
+          </table>
+          <h4>Encoding</h4>
+          <p><strong>Encoding</strong> converts symbols and values into forms understood by a computer. ASCII uses numeric codes for English letters and symbols. Unicode represents characters from many languages and is more comprehensive. Images, audio, and numbers can also be encoded using binary formats.</p>
+          <h4>Importance</h4>
+          <ul>
+            <li>Determines storage size and range.</li>
+            <li>Determines valid operations.</li>
+            <li>Controls accuracy and interpretation.</li>
+            <li>Allows meaningful communication between programs and external systems.</li>
+          </ul>
+          <h4>Conclusion</h4>
+          <p>Correct data selection and encoding prevent loss of meaning and make software reliable.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>3. Explain problem-solving techniques, algorithm, flowchart, and pseudocode.</h3>
+          <h4>Problem-solving stages</h4>
+          <ol>
+            <li>Read and understand the problem.</li>
+            <li>Identify inputs, processing requirements, constraints, and outputs.</li>
+            <li>Develop a logic using decomposition or another approach.</li>
+            <li>Write an algorithm or pseudocode.</li>
+            <li>Draw a flowchart if visual representation is needed.</li>
+            <li>Convert it to a program.</li>
+            <li>Test normal, boundary, and invalid cases.</li>
+          </ol>
+          <h4>Algorithm</h4>
+          <p>An algorithm is a finite, ordered, and well-defined sequence of steps with inputs and an output.</p>
+          <pre><code>START
+Read number N
+SET factorial = 1
+FOR i = 1 to N
+    factorial = factorial * i
+END FOR
+Print factorial
+STOP</code></pre>
+          <h4>Flowchart</h4>
+          <p>Oval indicates start/stop, parallelogram indicates input/output, rectangle indicates process, diamond indicates decision, and arrows show control flow.</p>
+          <h4>Pseudocode</h4>
+          <p>Pseudocode uses programming-like statements but is not tied to a specific language.</p>
+          <h4>Comparison</h4>
+          <table>
+            <thead><tr><th>Algorithm</th><th>Flowchart</th><th>Pseudocode</th></tr></thead>
+            <tbody>
+              <tr><td>Ordered textual steps</td><td>Graphical representation</td><td>Structured informal language</td></tr>
+              <tr><td>Language-independent</td><td>Easy to visualize</td><td>Easy to convert to code</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>4. Differentiate procedure-oriented and object-oriented programming paradigms.</h3>
+          <h4>Procedure-oriented programming</h4>
+          <p>The program is divided into functions or procedures. Data may be local or global, and functions perform operations on it. C is mainly procedure-oriented. It is suitable for step-by-step computational tasks and structured small to medium applications.</p>
+          <h4>Object-oriented programming</h4>
+          <p>A program is organized around objects that combine data and methods. C++, Java, C#, and Python support object-oriented concepts.</p>
+          <h4>Differences</h4>
+          <table>
+            <thead><tr><th>Basis</th><th>Procedure-Oriented</th><th>Object-Oriented</th></tr></thead>
+            <tbody>
+              <tr><td>Main unit</td><td>Function/procedure</td><td>Class/object</td></tr>
+              <tr><td>Data and methods</td><td>Usually separate</td><td>Combined in objects</td></tr>
+              <tr><td>Data access</td><td>Global and local data</td><td>Controlled by encapsulation</td></tr>
+              <tr><td>Reuse</td><td>Functions and modules</td><td>Inheritance and polymorphism</td></tr>
+              <tr><td>Change handling</td><td>May require broad changes</td><td>Can extend existing classes</td></tr>
+            </tbody>
+          </table>
+          <h4>Major OOP concepts</h4>
+          <p>Encapsulation hides implementation, inheritance permits reuse of features, polymorphism permits many forms of a method, and abstraction exposes essential behavior.</p>
+        </article>
+
+        <h3>Unit 2: C Programming Basics</h3>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>5. Explain the structure and life cycle of a C program.</h3>
+          <h4>Structure</h4>
+          <pre><code>#include &lt;stdio.h&gt;
+#define LIMIT 100
+
+int add(int a, int b);
+
+int main(void) {
+    int result = add(10, 20);
+    printf("%d", result);
+    return 0;
+}
+
+int add(int a, int b) {
+    return a + b;
+}</code></pre>
+          <ol>
+            <li><strong>Preprocessor section:</strong> Includes files and defines macros.</li>
+            <li><strong>Global declarations:</strong> Declare globals, constants, and prototypes.</li>
+            <li><strong>main():</strong> Program entry point.</li>
+            <li><strong>Declarations and statements:</strong> Create variables and perform operations.</li>
+            <li><strong>User-defined functions:</strong> Contain reusable logic.</li>
+          </ol>
+          <h4>Life cycle</h4>
+          <p><strong>Writing → Preprocessing → Compilation → Linking → Loading → Execution.</strong></p>
+          <ul>
+            <li>The preprocessor handles directives and macros.</li>
+            <li>The compiler checks syntax and semantics and produces object code.</li>
+            <li>The linker combines object code and library functions.</li>
+            <li>The loader places the executable into memory.</li>
+            <li>The processor executes instructions and may encounter runtime errors.</li>
+          </ul>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>6. Describe variables, constants, identifiers, keywords, escape sequences, and data types.</h3>
+          <h4>Identifiers and keywords</h4>
+          <p>An identifier names a variable, function, array, or structure. It starts with a letter or underscore, may contain letters/digits/underscores, and cannot be a C keyword. C is case-sensitive. Keywords such as <code>int</code>, <code>for</code>, and <code>return</code> have predefined meanings.</p>
+          <h4>Variables and constants</h4>
+          <pre><code>int marks = 85;
+const float PI = 3.14f;
+#define MAX 100</code></pre>
+          <p>A variable has a changeable value. A constant has a fixed value. <code>const</code> provides type checking, whereas <code>#define</code> performs text substitution.</p>
+          <h4>Data types</h4>
+          <p><code>char</code> stores character/small integer data, <code>int</code> stores integers, <code>float</code> and <code>double</code> store real values, and <code>void</code> indicates no value or no type. Modifiers include <code>short</code>, <code>long</code>, <code>signed</code>, and <code>unsigned</code>.</p>
+          <h4>Escape sequences</h4>
+          <p><code>\n</code>, <code>\t</code>, <code>\b</code>, <code>\\</code>, <code>\'</code>, <code>\"</code>, and <code>\0</code> represent newline, tab, backspace, backslash, quotes, and null character.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>7. Explain operators in C with precedence and associativity.</h3>
+          <p>An operator performs an operation on one or more operands. An expression combines variables, constants, and operators.</p>
+          <table>
+            <thead><tr><th>Category</th><th>Operators</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>Arithmetic</td><td><code>+ - * / %</code></td><td><code>a+b</code></td></tr>
+              <tr><td>Relational</td><td><code>&lt; &lt;= &gt; &gt;= == !=</code></td><td><code>a&gt;b</code></td></tr>
+              <tr><td>Logical</td><td><code>&amp;&amp; || !</code></td><td><code>a&amp;&amp;b</code></td></tr>
+              <tr><td>Assignment</td><td><code>= += -= *= /=</code></td><td><code>a += 5</code></td></tr>
+              <tr><td>Increment/decrement</td><td><code>++ --</code></td><td><code>i++</code>, <code>++i</code></td></tr>
+              <tr><td>Conditional</td><td><code>? :</code></td><td><code>(a&gt;b)?a:b</code></td></tr>
+              <tr><td>Size/typecast</td><td><code>sizeof</code>, <code>(type)</code></td><td><code>sizeof(int)</code></td></tr>
+            </tbody>
+          </table>
+          <h4>Precedence and associativity</h4>
+          <p><strong>Precedence</strong> decides which operator is evaluated first. <strong>Associativity</strong> decides evaluation direction when precedence is equal. Multiplication, division, and remainder usually precede addition and subtraction.</p>
+          <pre><code>int x = 10 + 5 * 2; /* 20 */
+float y = (float)10 / 4; /* 2.5 */</code></pre>
+          <p>Explicit parentheses improve clarity. Avoid expressions that modify the same variable more than once because order and side effects can become undefined or difficult to reason about.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>8. Explain formatted and unformatted I/O functions in C.</h3>
+          <h4>Formatted I/O</h4>
+          <p><code>scanf()</code> reads according to format specifiers, and <code>printf()</code> displays formatted output.</p>
+          <pre><code>int age;
+float marks;
+scanf("%d %f", &amp;age, &amp;marks);
+printf("Age=%d Marks=%.2f\n", age, marks);</code></pre>
+          <p>Format specifiers include <code>%d</code> for integer, <code>%f</code> for float, <code>%c</code> for character, <code>%s</code> for string, <code>%u</code> for unsigned integer, <code>%x</code> for hexadecimal, and <code>%p</code> for pointer.</p>
+          <h4>Unformatted I/O</h4>
+          <table>
+            <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>getchar()</code></td><td>Read one character</td></tr>
+              <tr><td><code>putchar()</code></td><td>Write one character</td></tr>
+              <tr><td><code>gets()</code></td><td>Read a line (unsafe and not recommended)</td></tr>
+              <tr><td><code>puts()</code></td><td>Write a string and newline</td></tr>
+            </tbody>
+          </table>
+          <p><code>getch()</code> and <code>putch()</code> are console-specific functions rather than standard C functions.</p>
+          <h4>Conclusion</h4>
+          <p>Use formatted I/O for types and layout control, and bounded functions such as <code>fgets()</code> instead of unsafe <code>gets()</code>.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>9. Explain syntax, semantic, logical, and runtime errors with examples.</h3>
+          <table>
+            <thead><tr><th>Error</th><th>Meaning</th><th>Example/Result</th></tr></thead>
+            <tbody>
+              <tr><td>Syntax</td><td>Violation of C grammar</td><td>Missing semicolon or bracket; compiler reports it</td></tr>
+              <tr><td>Semantic</td><td>Statement is syntactically valid but meaningless or type-incompatible</td><td>Using incompatible types or an undeclared variable in an invalid context</td></tr>
+              <tr><td>Logical</td><td>Program runs but produces incorrect result</td><td>Using <code>&gt;</code> instead of <code>&gt;=</code></td></tr>
+              <tr><td>Runtime</td><td>Failure during execution</td><td>Division by zero or invalid pointer access</td></tr>
+            </tbody>
+          </table>
+          <h4>Debugging</h4>
+          <p>Fix syntax and semantic errors through compiler diagnostics and source review. Detect logical errors using test cases and trace tables. Debug runtime errors using breakpoints, bounds checks, pointer validation, and memory checks.</p>
+        </article>
+
+        <h3>Unit 3: Control Statements and Functions</h3>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>10. Explain conditional and branching statements in C.</h3>
+          <h4>If statement</h4>
+          <pre><code>if (marks &gt;= 40)
+    printf("Pass");</code></pre>
+          <p>The statement executes only when the condition is nonzero or true.</p>
+          <h4>If-else</h4>
+          <pre><code>if (marks &gt;= 40)
+    printf("Pass");
+else
+    printf("Fail");</code></pre>
+          <h4>Nested if</h4>
+          <p>An if statement can contain another if-else. It is useful for grade classification and multi-level decisions.</p>
+          <h4>Switch</h4>
+          <pre><code>switch (choice) {
+    case 1: printf("Add"); break;
+    case 2: printf("Subtract"); break;
+    default: printf("Invalid");
+}</code></pre>
+          <p>Switch compares an integer or character-compatible expression with case constants. <code>break</code> exits the switch. The default case handles unmatched values. Switch is often clearer than multiple long if-else comparisons.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>11. Explain for, while, and do-while loops and loop control statements.</h3>
+          <h4>For loop</h4>
+          <pre><code>for (int i = 1; i &lt;= 5; i++)
+    printf("%d ", i);</code></pre>
+          <p>It contains initialization, condition, and update in one statement. It is suitable when iteration count is known.</p>
+          <h4>While loop</h4>
+          <p>The condition is tested before the body. It is suitable when the loop depends on an externally changing condition.</p>
+          <h4>Do-while loop</h4>
+          <p>The body is executed once before testing the condition. It is suitable for menus and input validation where repetition must occur at least once.</p>
+          <h4>Jump statements</h4>
+          <table>
+            <thead><tr><th>Statement</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td><code>break</code></td><td>Exit nearest loop or switch</td></tr>
+              <tr><td><code>continue</code></td><td>Skip remainder of current iteration</td></tr>
+              <tr><td><code>goto</code></td><td>Jump to a label; generally avoid</td></tr>
+              <tr><td><code>return</code></td><td>Return from a function</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>12. Explain functions, prototypes, declarations, definitions, and calls.</h3>
+          <h4>Need for functions</h4>
+          <p>Functions divide a program into reusable and testable units.</p>
+          <h4>Function prototype</h4>
+          <pre><code>int maximum(int, int);</code></pre>
+          <p>It declares the function name, parameter types, and return type.</p>
+          <h4>Function definition</h4>
+          <pre><code>int maximum(int a, int b) {
+    return (a &gt; b) ? a : b;
+}</code></pre>
+          <h4>Function call</h4>
+          <pre><code>int m = maximum(20, 35);</code></pre>
+          <h4>Categories</h4>
+          <ul>
+            <li>With arguments and with return value</li>
+            <li>With arguments and without return value</li>
+            <li>Without arguments and with return value</li>
+            <li>Without arguments and without return value</li>
+          </ul>
+          <h4>Advantages</h4>
+          <p>Functions reduce duplication, improve readability, support modular testing, simplify debugging, and allow reuse.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>13. Explain call by value and call by reference in C with examples.</h3>
+          <h4>Call by value</h4>
+          <p>A copy of the value is passed to the function. Changes to the parameter do not affect the original variable.</p>
+          <pre><code>void change(int x) {
+    x = 100;
+}
+int n = 5;
+change(n); /* n remains 5 */</code></pre>
+          <h4>Call by reference in C</h4>
+          <p>C uses pointers to achieve reference-like behavior. The address is passed and the pointed variable is modified.</p>
+          <pre><code>void change(int *x) {
+    *x = 100;
+}
+int n = 5;
+change(&amp;n); /* n becomes 100 */</code></pre>
+          <h4>Comparison</h4>
+          <table>
+            <thead><tr><th>Call by value</th><th>Call by reference</th></tr></thead>
+            <tbody>
+              <tr><td>Passes copy</td><td>Passes address</td></tr>
+              <tr><td>Original not modified</td><td>Original can be modified</td></tr>
+              <tr><td>Safer for independent values</td><td>Efficient for large structures and output parameters</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>14. Explain recursion, its advantages, disadvantages, and examples.</h3>
+          <h4>Definition</h4>
+          <p>A recursive function calls itself. It requires a <strong>base case</strong> to stop recursion and a <strong>recursive step</strong> that moves toward the base case.</p>
+          <pre><code>int factorial(int n) {
+    if (n == 0)
+        return 1;
+    return n * factorial(n - 1);
+}</code></pre>
+          <h4>Call stack and activation records</h4>
+          <p>Every active call creates an activation record containing parameters, local variables, and the return address. When the call returns, its record is removed.</p>
+          <h4>Recursion vs iteration</h4>
+          <ul>
+            <li>Recursion expresses self-similar problems naturally.</li>
+            <li>Iteration is usually faster and uses less call-stack memory.</li>
+            <li>Deep recursion can cause stack overflow.</li>
+            <li>Recursive Fibonacci repeats calculations unless optimized.</li>
+          </ul>
+          <pre><code>int fib(int n) {
+    if (n == 0 || n == 1)
+        return n;
+    return fib(n - 1) + fib(n - 2);
+}</code></pre>
+        </article>
+
+        <h3>Unit 4: Pointers, Arrays, and Strings</h3>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>15. Explain pointers, pointer declaration, dereferencing, and pointer arithmetic.</h3>
+          <h4>Pointer</h4>
+          <p>A pointer is a variable that stores the address of another variable.</p>
+          <pre><code>int x = 10;
+int *p = &amp;x;
+printf("%d", *p); /* 10 */
+*p = 25;          /* x becomes 25 */</code></pre>
+          <p><code>&amp;x</code> gives the address of x and <code>*p</code> gives the value stored at the address held by p.</p>
+          <h4>Pointer arithmetic</h4>
+          <pre><code>int a[3] = {10, 20, 30};
+int *p = a;
+printf("%d", *(p + 1)); /* 20 */</code></pre>
+          <p>Adding 1 moves p by <code>sizeof(int)</code> bytes, not necessarily one byte. Pointer arithmetic is valid within the allocated array/object and invalid outside its bounds.</p>
+          <h4>Uses</h4>
+          <ul>
+            <li>Direct memory access</li>
+            <li>Passing data by address</li>
+            <li>Dynamic memory allocation</li>
+            <li>Array and string traversal</li>
+            <li>Linked data structures</li>
+          </ul>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>16. Explain dynamic memory allocation and pointer-related errors.</h3>
+          <table>
+            <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>malloc(n)</code></td><td>Allocate n uninitialized bytes</td></tr>
+              <tr><td><code>calloc(c, s)</code></td><td>Allocate c*s bytes and initialize to zero</td></tr>
+              <tr><td><code>realloc(p, n)</code></td><td>Resize previously allocated memory</td></tr>
+              <tr><td><code>free(p)</code></td><td>Release allocated memory</td></tr>
+            </tbody>
+          </table>
+          <pre><code>int *p = (int *)malloc(5 * sizeof(int));
+if (p == NULL) {
+    printf("Allocation failed");
+    return 1;
+}
+/* use p */
+free(p);
+p = NULL;</code></pre>
+          <h4>Memory leak</h4>
+          <p>A memory leak occurs when allocated memory is no longer reachable or not freed. Repeated leaks reduce available memory.</p>
+          <h4>Segmentation fault</h4>
+          <p>A segmentation fault occurs when the program accesses invalid memory, for example by dereferencing NULL, an uninitialized pointer, or a dangling pointer.</p>
+          <h4>Safety rules</h4>
+          <p>Check allocation results, initialize pointers, stay within boundaries, free allocated memory exactly once, and set pointers to NULL after free where practical.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>17. Explain one-dimensional arrays, declaration, initialization, and operations.</h3>
+          <h4>Definition</h4>
+          <p>An array is a fixed-size collection of elements of the same type stored in contiguous memory. C indexes begin at 0.</p>
+          <pre><code>int marks[5] = {80, 75, 90, 65, 85};</code></pre>
+          <h4>Operations</h4>
+          <ul>
+            <li><strong>Traversal:</strong> Access every element using a loop.</li>
+            <li><strong>Insertion:</strong> Shift elements to make room.</li>
+            <li><strong>Deletion:</strong> Shift later elements left.</li>
+            <li><strong>Search:</strong> Linear search or binary search on sorted data.</li>
+            <li><strong>Sort:</strong> Arrange elements in ascending or descending order.</li>
+          </ul>
+          <pre><code>int search(int a[], int n, int key) {
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] == key)
+            return i;
+    return -1;
+}</code></pre>
+          <h4>Limitations</h4>
+          <p>Size is fixed after declaration, insertion/deletion are costly, and C does not perform automatic bounds checking.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>18. Explain two-dimensional arrays and matrix operations.</h3>
+          <h4>Definition and storage</h4>
+          <p>A 2D array represents rows and columns and is stored row-wise in C.</p>
+          <pre><code>int a[2][3] = {{1,2,3},{4,5,6}};
+printf("%d", a[1][2]); /* 6 */</code></pre>
+          <h4>Matrix operations</h4>
+          <ul>
+            <li><strong>Addition:</strong> Add corresponding elements; dimensions must be equal.</li>
+            <li><strong>Multiplication:</strong> If A is m×n and B is n×p, C is m×p. C[i][j] is the sum of A[i][k]*B[k][j].</li>
+            <li><strong>Transpose:</strong> Swap rows and columns.</li>
+          </ul>
+          <pre><code>for (int i = 0; i &lt; m; i++)
+    for (int j = 0; j &lt; n; j++)
+        transpose[j][i] = matrix[i][j];</code></pre>
+          <h4>Conclusion</h4>
+          <p>Nested loops and compatible dimensions are essential for matrix processing.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>19. Explain strings and string-handling functions in C.</h3>
+          <h4>Definition</h4>
+          <p>A C string is a character array terminated by the null character <code>'\0'</code>.</p>
+          <pre><code>char name[] = "Ravi"; /* includes terminating null */</code></pre>
+          <h4>Input and output</h4>
+          <pre><code>char name[50];
+scanf("%49s", name);
+printf("%s", name);</code></pre>
+          <p><code>fgets()</code> is preferable for a line containing spaces and has a bounded length.</p>
+          <h4>Common functions</h4>
+          <table>
+            <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>strlen()</code></td><td>Find length</td></tr>
+              <tr><td><code>strcpy()</code></td><td>Copy a string</td></tr>
+              <tr><td><code>strncpy()</code></td><td>Copy with a size limit</td></tr>
+              <tr><td><code>strcat()</code></td><td>Append a string</td></tr>
+              <tr><td><code>strcmp()</code></td><td>Lexicographically compare strings</td></tr>
+              <tr><td><code>strstr()</code></td><td>Find a substring</td></tr>
+            </tbody>
+          </table>
+          <p>Use destination bounds and the null terminator carefully to prevent overflow.</p>
+        </article>
+
+        <h3>Unit 5: Structures, Unions, and File Handling</h3>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>20. Explain structures in C with declaration, initialization, arrays, pointers, and functions.</h3>
+          <h4>Need and declaration</h4>
+          <p>A structure groups variables of different types to represent one logical entity.</p>
+          <pre><code>struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};</code></pre>
+          <h4>Initialization and access</h4>
+          <pre><code>struct Student s1 = {101, "Asha", 88.5};
+printf("%d %s", s1.roll, s1.name);
+s1.marks = 90;</code></pre>
+          <h4>Array and pointer</h4>
+          <pre><code>struct Student s[100];
+struct Student *p = &amp;s1;
+printf("%d", p-&gt;roll);</code></pre>
+          <h4>Passing to functions</h4>
+          <p>Structures may be passed by value or pointer. A pointer passes the address, avoids copying, and allows modification of the original structure.</p>
+          <h4>Other features</h4>
+          <p>A structure can contain arrays, other structures (nested structures), pointers, and self-referential pointers. <code>sizeof</code> includes padding and can be greater than the sum of member sizes.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>21. Explain nested, array, pointer, and self-referential structures.</h3>
+          <h4>Array of structures</h4>
+          <pre><code>struct Student s[50];</code></pre>
+          <p>It represents multiple student records. Individual records are accessed using <code>s[i].roll</code>.</p>
+          <h4>Structure with array</h4>
+          <pre><code>struct Student {
+    int roll;
+    char name[50];
+    float marks[5];
+};</code></pre>
+          <h4>Nested structure</h4>
+          <pre><code>struct Date { int d, m, y; };
+struct Employee {
+    int id;
+    struct Date joining;
+};</code></pre>
+          <h4>Structure pointer</h4>
+          <p>The arrow operator <code>-&gt;</code> accesses a member through a structure pointer.</p>
+          <h4>Self-referential structure</h4>
+          <pre><code>struct Node {
+    int data;
+    struct Node *next;
+};</code></pre>
+          <p>It contains a pointer to the same structure type and is the basis of linked lists and trees.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>22. Explain structures and unions and their differences.</h3>
+          <h4>Structure</h4>
+          <p>A structure allocates memory for every member. All members can retain separate values, and each member starts at a separate or correctly aligned location.</p>
+          <h4>Union</h4>
+          <pre><code>union Number {
+    int i;
+    float f;
+    char c;
+};</code></pre>
+          <p>Members share the same starting address and memory region. Only the member currently written should be read unless the representation is intentionally interpreted.</p>
+          <h4>Differences</h4>
+          <table>
+            <thead><tr><th>Structure</th><th>Union</th></tr></thead>
+            <tbody>
+              <tr><td>Separate storage for members</td><td>Shared storage for members</td></tr>
+              <tr><td>Size at least sum plus padding</td><td>Size at least largest member</td></tr>
+              <tr><td>All values may coexist</td><td>Only one interpreted value at a time</td></tr>
+              <tr><td>Used for records</td><td>Used for variant or alternate representations</td></tr>
+            </tbody>
+          </table>
+          <h4>Conclusion</h4>
+          <p>Use structures for records containing independent fields and unions when memory must represent mutually exclusive alternatives.</p>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>23. Explain file types, modes, opening, closing, and file I/O functions.</h3>
+          <h4>Types and modes</h4>
+          <p>Text files store character-oriented data; binary files store bytes and do not perform text newline conversion.</p>
+          <table>
+            <thead><tr><th>Mode</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>"r"</code></td><td>Read existing file</td></tr>
+              <tr><td><code>"w"</code></td><td>Create/truncate file for writing</td></tr>
+              <tr><td><code>"a"</code></td><td>Append/create file</td></tr>
+              <tr><td><code>"r+"</code>, <code>"w+"</code>, <code>"a+"</code></td><td>Read and write combinations</td></tr>
+              <tr><td><code>rb/wb/ab</code></td><td>Binary versions</td></tr>
+            </tbody>
+          </table>
+          <pre><code>FILE *fp = fopen("data.txt", "r");
+if (fp == NULL) {
+    printf("File cannot be opened");
+    return 1;
+}
+/* operations */
+fclose(fp);</code></pre>
+          <h4>I/O categories</h4>
+          <ul>
+            <li>Character: <code>fgetc()</code>, <code>fputc()</code></li>
+            <li>String: <code>fgets()</code>, <code>fputs()</code></li>
+            <li>Formatted: <code>fscanf()</code>, <code>fprintf()</code></li>
+            <li>Block: <code>fread()</code>, <code>fwrite()</code></li>
+          </ul>
+        </article>
+
+        <article class="exam-answer">
+          <span class="mark-tag">10 Marks</span>
+          <h3>24. Explain random access and error handling in file handling.</h3>
+          <h4>Random access functions</h4>
+          <table>
+            <thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>fseek(fp, offset, origin)</code></td><td>Move file position indicator</td></tr>
+              <tr><td><code>ftell(fp)</code></td><td>Return current position</td></tr>
+              <tr><td><code>rewind(fp)</code></td><td>Return to beginning</td></tr>
+            </tbody>
+          </table>
+          <p>The origin for <code>fseek</code> can be <code>SEEK_SET</code>, <code>SEEK_CUR</code>, or <code>SEEK_END</code>. For binary files, offsets can generally represent byte offsets.</p>
+          <h4>Formatted and block I/O example</h4>
+          <pre><code>fprintf(fp, "%d %s\n", roll, name);
+fwrite(&amp;s, sizeof(s), 1, fp);
+fread(&amp;s, sizeof(s), 1, fp);</code></pre>
+          <h4>Error handling</h4>
+          <ul>
+            <li>Check whether <code>fopen()</code> returns NULL.</li>
+            <li>Check read/write return values.</li>
+            <li>Use <code>feof()</code> to detect end of file and <code>ferror()</code> to detect errors.</li>
+            <li>Use <code>clearerr()</code> to clear indicators when recovery is possible.</li>
+            <li>Check <code>fclose()</code> to detect final buffer/write errors.</li>
+          </ul>
+        </article>
+
+        <div class="key-point"><strong>Last-minute exam strategy:</strong> For an implementation question, write the algorithm, C code, input/output, and conclusion. For a comparison question, use a table and add the correct applications. Do not write only theory for a 10-mark programming question.</div>
+      </section>
+
+      <section id="references" class="unit">
+        <h2>Text and Reference Books</h2>
+        <h3>Text Books</h3>
+        <table>
+          <thead><tr><th>Author(s)</th><th>Title</th><th>Edition</th><th>Publisher</th><th>Year</th></tr></thead>
+          <tbody>
+            <tr><td>David D. Riley and Kenny A. Hunt</td><td>Computational Thinking for the Modern Problem Solver</td><td>3rd</td><td>Chapman &amp; Hall/CRC</td><td>2014</td></tr>
+            <tr><td>Yashavant Kanetkar</td><td>Let Us C</td><td>14th</td><td>BPB Publication</td><td>2016</td></tr>
+          </tbody>
+        </table>
+        <h3>Reference Books</h3>
+        <table>
+          <thead><tr><th>Author(s)</th><th>Title</th><th>Edition</th><th>Publisher</th><th>Year</th></tr></thead>
+          <tbody>
+            <tr><td>Charles H. Roth Jr., Larry L. Kinney</td><td>Fundamentals of Logic Design</td><td>7th</td><td>CL Engineering, India</td><td>2015</td></tr>
+            <tr><td>John P. Hayes</td><td>Computer Architecture and Organization</td><td>3rd</td><td>McGraw Hill</td><td>2017</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+</body>
+</html>
